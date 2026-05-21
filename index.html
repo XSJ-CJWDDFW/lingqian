@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灵签 · 日周月运</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#D4A855;--gold-light:#F0D68A;--gold-dark:#8B6914;--red:#8B1A1A;--red-dark:#5C0E0E;--red-bright:#C41E1E;--wood:#3E2216;--wood-light:#5C3824;--parchment:#F5E6C8;--parchment-dark:#D4C4A0;--bg:#0D0D0D}
+body{font-family:'Noto Serif SC','SimSun','STSong',serif;background:var(--bg);color:var(--parchment);min-height:100vh;overflow-x:hidden;position:relative}
+.bg-pattern{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(139,26,26,0.15) 0%,transparent 60%),radial-gradient(ellipse at 80% 30%,rgba(212,168,85,0.05) 0%,transparent 40%),radial-gradient(ellipse at 20% 70%,rgba(212,168,85,0.05) 0%,transparent 40%),repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(212,168,85,0.01) 2px,rgba(212,168,85,0.01) 4px);pointer-events:none;z-index:0}
+.incense-container{position:fixed;inset:0;pointer-events:none;z-index:1}
+.incense-particle{position:absolute;width:4px;height:20px;background:linear-gradient(to top,rgba(200,180,140,0.4),transparent);border-radius:50%;animation:incenseRise linear forwards}
+@keyframes incenseRise{0%{transform:translateY(0) translateX(0) scale(1);opacity:0.5}50%{transform:translateY(-120px) translateX(15px) scale(2);opacity:0.3}100%{transform:translateY(-280px) translateX(-10px) scale(3);opacity:0}}
+.main-container{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 20px 60px}
+.temple-header{text-align:center;padding:40px 20px 30px;position:relative}
+.temple-roof{width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;border-bottom:40px solid var(--red);margin:0 auto 10px;position:relative}
+.temple-roof::after{content:'';position:absolute;top:40px;left:-130px;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-top:14px solid var(--red)}
+.temple-title{font-family:'Ma Shan Zheng','ZCOOL XiaoWei',cursive;font-size:clamp(2.2rem,6vw,3.5rem);color:var(--gold);letter-spacing:0.3em;text-shadow:0 0 30px rgba(212,168,85,0.4),0 2px 4px rgba(0,0,0,0.6);margin-bottom:6px}
+.temple-subtitle{font-size:1rem;color:var(--parchment-dark);letter-spacing:0.4em}
+.temple-lanterns{position:absolute;top:60px;width:100%;left:0}
+.lantern{position:absolute;width:20px;height:30px;background:radial-gradient(ellipse,var(--red-bright),var(--red-dark));border-radius:50%;box-shadow:0 0 20px rgba(196,30,30,0.5),0 0 60px rgba(196,30,30,0.2);animation:lanternSwing 3s ease-in-out infinite}
+.lantern::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:8px;height:8px;background:var(--gold);border-radius:2px 2px 0 0}
+.lantern-left{left:50px;animation-delay:0s}
+.lantern-right{right:50px;animation-delay:1.5s}
+@keyframes lanternSwing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.fortune-area{text-align:center;padding:20px 0 40px}
+.altar{display:flex;flex-direction:column;align-items:center;gap:24px}
+.cylinder-wrapper{position:relative;width:200px;height:340px;perspective:600px}
+.cylinder{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.1s}
+.cylinder.shaking{animation:cylinderShake 0.12s ease-in-out infinite}
+@keyframes cylinderShake{0%,100%{transform:rotate(-4deg) translateX(-2px)}25%{transform:rotate(4deg) translateX(4px)}50%{transform:rotate(-3deg) translateX(-3px)}75%{transform:rotate(5deg) translateX(2px)}}
+.cylinder-top{width:180px;height:14px;margin:0 auto;background:linear-gradient(180deg,#7A5230,#5C3824);border-radius:50% 50% 0 0;border:2px solid var(--gold-dark);border-bottom:none;box-shadow:0 -2px 8px rgba(0,0,0,0.4),inset 0 2px 4px rgba(255,255,255,0.1)}
+.cylinder-body{width:180px;height:300px;margin:0 auto;background:linear-gradient(180deg,#6B3A2A 0%,#4A2218 30%,#5C3020 70%,#3E1A10 100%);border-left:3px solid var(--gold-dark);border-right:3px solid var(--gold-dark);position:relative;overflow:hidden;box-shadow:inset 0 0 30px rgba(0,0,0,0.5)}
+.cylinder-body::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.03) 30%,transparent 50%,rgba(0,0,0,0.1) 70%,transparent 100%)}
+.cylinder-body::after{content:'';position:absolute;top:40px;left:-3px;right:-3px;height:4px;background:var(--gold);border-radius:2px;box-shadow:0 0 6px rgba(212,168,85,0.5)}
+.cylinder-bottom{width:180px;height:14px;margin:0 auto;background:linear-gradient(180deg,#3E1A10,#2A1008);border-radius:0 0 50% 50%;border:2px solid var(--gold-dark);border-top:none;box-shadow:0 4px 10px rgba(0,0,0,0.5)}
+.sticks-container{position:absolute;inset:20px 15px;display:flex;flex-direction:column;align-items:center;gap:3px;overflow:hidden}
+.stick{width:85%;height:8px;background:linear-gradient(90deg,#E8D5A3,#F5E6C8 20%,#F5E6C8 80%,#D4C4A0);border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,0.3);position:relative;transition:transform 0.5s ease-out,opacity 0.5s}
+.stick::after{content:'';position:absolute;right:6px;top:1px;width:4px;height:6px;background:var(--red);border-radius:1px}
+.stick.falling{animation:stickFall 0.8s ease-in forwards}
+.stick.fallen{transform:translateY(200px) rotate(15deg);opacity:0}
+@keyframes stickFall{0%{transform:translateY(0) rotate(0);opacity:1}40%{transform:translateY(40px) rotate(-10deg);opacity:1}100%{transform:translateY(200px) rotate(25deg);opacity:0}}
+.fallen-sticks{position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);display:flex;gap:12px;justify-content:center}
+.fallen-stick-item{width:16px;height:80px;background:linear-gradient(180deg,#F5E6C8,#E8D5A3);border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,0.4);position:relative;animation:dropIn 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;opacity:0}
+.fallen-stick-item::after{content:'';position:absolute;bottom:8px;left:3px;right:3px;height:6px;background:var(--red);border-radius:2px}
+.fallen-stick-item.daily{animation-delay:0.3s}
+.fallen-stick-item.weekly{animation-delay:0.9s}
+.fallen-stick-item.monthly{animation-delay:1.5s}
+@keyframes dropIn{0%{transform:translateY(-120px) rotate(-30deg);opacity:0}60%{transform:translateY(5px) rotate(2deg);opacity:1}100%{transform:translateY(0) rotate(0);opacity:1}}
+.shake-btn{font-family:'Ma Shan Zheng','Noto Serif SC',cursive;font-size:1.8rem;padding:14px 50px;background:linear-gradient(180deg,var(--red-bright),var(--red-dark));color:var(--gold-light);border:2px solid var(--gold);border-radius:50px;cursor:pointer;letter-spacing:0.3em;text-shadow:0 2px 4px rgba(0,0,0,0.4);box-shadow:0 4px 15px rgba(139,26,26,0.5),0 0 30px rgba(212,168,85,0.2);transition:all 0.3s;display:flex;align-items:center;gap:10px}
+.shake-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(139,26,26,0.7),0 0 40px rgba(212,168,85,0.3)}
+.shake-btn:active{transform:translateY(1px);box-shadow:0 2px 8px rgba(139,26,26,0.4)}
+.shake-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+.btn-icon{font-size:1.5rem}
+.hint-text{color:var(--parchment-dark);font-size:0.85rem;letter-spacing:0.1em;opacity:0.7}
+.results-area{padding:10px 0 40px;animation:fadeInUp 0.8s ease-out}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:30px}
+.result-card{background:linear-gradient(180deg,rgba(62,34,22,0.95),rgba(30,10,5,0.98));border:1px solid var(--gold-dark);border-radius:16px;padding:24px;position:relative;overflow:hidden;animation:cardReveal 0.6s ease-out forwards;opacity:0}
+.result-card::before{content:'';position:absolute;top:-1px;left:20px;right:20px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.result-card.daily{animation-delay:0.3s}
+.result-card.weekly{animation-delay:0.7s}
+.result-card.monthly{animation-delay:1.1s}
+@keyframes cardReveal{from{opacity:0;transform:translateY(20px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.card-header{text-align:center;margin-bottom:16px}
+.card-header h3{font-family:'Ma Shan Zheng',cursive;font-size:1.6rem;color:var(--gold);letter-spacing:0.2em}
+.card-icon{font-size:1.6rem}
+.card-period{display:block;font-size:0.75rem;color:var(--parchment-dark);margin-top:2px}
+.card-sign{text-align:center;margin-bottom:8px}
+.card-sign .sign-number{font-size:0.8rem;color:var(--parchment-dark)}
+.card-sign .sign-name{font-family:'Ma Shan Zheng','ZCOOL XiaoWei',cursive;font-size:1.4rem;color:var(--parchment);display:block}
+.card-level{text-align:center;margin-bottom:14px}
+.level-badge{display:inline-block;padding:4px 18px;border-radius:20px;font-size:0.85rem;font-weight:700;letter-spacing:0.1em}
+.level-badge.上上签{background:linear-gradient(135deg,#C41E1E,#8B0000);color:#FFD700}
+.level-badge.上签{background:linear-gradient(135deg,#DC143C,#B22222);color:#FFE4B5}
+.level-badge.中签{background:linear-gradient(135deg,#8B7355,#6B5335);color:#F5E6C8}
+.level-badge.下签,.level-badge.下下签{background:linear-gradient(135deg,#4A4A5A,#2A2A3A);color:#C0C0D0}
+.card-poem{background:rgba(0,0,0,0.3);border-left:3px solid var(--gold-dark);padding:12px 16px;margin-bottom:16px;border-radius:0 8px 8px 0}
+.card-poem .poem-line{display:block;font-size:0.9rem;color:var(--parchment-dark);line-height:1.8;letter-spacing:0.05em}
+.reading-item{margin-bottom:12px}
+.reading-item:last-child{margin-bottom:0}
+.reading-label{font-size:0.85rem;color:var(--gold);font-weight:600;margin-bottom:4px;display:block;letter-spacing:0.05em}
+.reading-item p{font-size:0.82rem;color:var(--parchment);line-height:1.7;letter-spacing:0.02em}
+.reshake-btn{display:block;margin:0 auto;font-family:'Ma Shan Zheng',cursive;font-size:1.2rem;padding:10px 36px;background:transparent;color:var(--gold);border:1px solid var(--gold-dark);border-radius:30px;cursor:pointer;letter-spacing:0.2em;transition:all 0.3s}
+.reshake-btn:hover{background:rgba(212,168,85,0.1);border-color:var(--gold);box-shadow:0 0 15px rgba(212,168,85,0.2)}
+.benming-area{padding:30px 0 40px}
+.benming-card{background:linear-gradient(180deg,rgba(62,34,22,0.8),rgba(30,10,5,0.9));border:1px solid var(--gold-dark);border-radius:16px;padding:30px;max-width:600px;margin:0 auto;position:relative}
+.benming-card::before{content:'';position:absolute;top:-1px;left:30px;right:30px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.benming-title{text-align:center;font-family:'Ma Shan Zheng',cursive;font-size:1.6rem;color:var(--gold);letter-spacing:0.15em;margin-bottom:6px}
+.bagua-icon{font-size:1.4rem}
+.benming-desc{text-align:center;font-size:0.8rem;color:var(--parchment-dark);margin-bottom:20px}
+.form-row{display:flex;gap:12px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.form-group{display:flex;flex-direction:column;gap:4px}
+.form-group label{font-size:0.78rem;color:var(--parchment-dark);letter-spacing:0.05em}
+.form-group input,.form-group select{font-family:'Noto Serif SC',serif;padding:8px 14px;background:rgba(0,0,0,0.4);color:var(--parchment);border:1px solid var(--gold-dark);border-radius:8px;font-size:0.9rem;outline:none;width:120px;transition:border-color 0.3s}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold)}
+.calc-btn{font-family:'Ma Shan Zheng',cursive;font-size:1.1rem;padding:9px 22px;background:linear-gradient(180deg,#8B6914,#5C3D0E);color:var(--gold-light);border:1px solid var(--gold);border-radius:8px;cursor:pointer;letter-spacing:0.1em;transition:all 0.3s;white-space:nowrap}
+.calc-btn:hover{background:linear-gradient(180deg,#A07918,#6B4A12);box-shadow:0 2px 10px rgba(212,168,85,0.3)}
+.benming-result{margin-top:24px;padding-top:20px;border-top:1px solid rgba(212,168,85,0.2);animation:fadeInUp 0.6s ease-out}
+.benming-gua-display{display:flex;gap:20px;align-items:center;margin-bottom:16px}
+.gua-symbol{font-size:4rem;line-height:1}
+.gua-info h3{font-family:'Ma Shan Zheng',cursive;font-size:1.4rem;color:var(--gold);margin-bottom:4px}
+.gua-info p{font-size:0.82rem;color:var(--parchment-dark);line-height:1.6}
+.gua-desc{font-size:0.82rem;color:var(--parchment);line-height:1.8}
+.temple-footer{text-align:center;padding:20px;border-top:1px solid rgba(212,168,85,0.15);margin-top:20px}
+.temple-footer p{font-size:0.75rem;color:var(--parchment-dark);letter-spacing:0.1em;opacity:0.5}
+@media (max-width:768px){
+.temple-roof{border-left-width:80px;border-right-width:80px;border-bottom-width:30px}
+.temple-roof::after{left:-90px;border-left-width:90px;border-right-width:90px}
+.lantern-left{left:15px}.lantern-right{right:15px}
+.results-grid{grid-template-columns:1fr}
+.form-row{flex-direction:column;align-items:center}
+.form-group input,.form-group select{width:150px}
+.cylinder-wrapper{width:160px;height:280px}
+.cylinder-top,.cylinder-body,.cylinder-bottom{width:140px}
+.cylinder-body{height:240px}
+}
+@media (max-width:400px){
+.temple-title{font-size:1.8rem}
+.shake-btn{font-size:1.4rem;padding:12px 36px}
+.cylinder-wrapper{width:140px;height:240px}
+.cylinder-top,.cylinder-body,.cylinder-bottom{width:120px}
+.cylinder-body{height:200px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+<div class="incense-container" id="incenseContainer"></div>
+
+<div class="main-container">
+  <header class="temple-header">
+    <div class="temple-roof"></div>
+    <h1 class="temple-title">靈 籤 殿</h1>
+    <p class="temple-subtitle">日运 · 周运 · 月运</p>
+    <div class="temple-lanterns">
+      <span class="lantern lantern-left"></span>
+      <span class="lantern lantern-right"></span>
+    </div>
+  </header>
+
+  <section class="fortune-area" id="fortuneArea">
+    <div class="altar">
+      <div class="cylinder-wrapper" id="cylinderWrapper">
+        <div class="cylinder" id="cylinder">
+          <div class="cylinder-top"></div>
+          <div class="cylinder-body">
+            <div class="sticks-container" id="sticksContainer"></div>
+          </div>
+          <div class="cylinder-bottom"></div>
+        </div>
+        <div class="fallen-sticks" id="fallenSticks"></div>
+      </div>
+      <button class="shake-btn" id="shakeBtn" onclick="startShake()">
+        <span class="btn-icon">🎋</span>
+        <span class="btn-text">摇 签</span>
+      </button>
+      <p class="hint-text">虔诚默念所求之事，然后摇签</p>
+    </div>
+  </section>
+
+  <section class="results-area" id="resultsArea" style="display:none;">
+    <div class="results-grid">
+      <div class="result-card daily" id="dailyCard">
+        <div class="card-header"><span class="card-icon">☀️</span><h3>日 运</h3><span class="card-period">今日运势</span></div>
+        <div class="card-sign" id="dailySign"></div>
+        <div class="card-level" id="dailyLevel"></div>
+        <div class="card-poem" id="dailyPoem"></div>
+        <div class="card-reading">
+          <div class="reading-item career"><span class="reading-label">🏛 事业</span><p id="dailyCareer"></p></div>
+          <div class="reading-item wealth"><span class="reading-label">💰 财运</span><p id="dailyWealth"></p></div>
+        </div>
+      </div>
+      <div class="result-card weekly" id="weeklyCard">
+        <div class="card-header"><span class="card-icon">🌙</span><h3>周 运</h3><span class="card-period">七日运势</span></div>
+        <div class="card-sign" id="weeklySign"></div>
+        <div class="card-level" id="weeklyLevel"></div>
+        <div class="card-poem" id="weeklyPoem"></div>
+        <div class="card-reading">
+          <div class="reading-item career"><span class="reading-label">🏛 事业</span><p id="weeklyCareer"></p></div>
+          <div class="reading-item wealth"><span class="reading-label">💰 财运</span><p id="weeklyWealth"></p></div>
+        </div>
+      </div>
+      <div class="result-card monthly" id="monthlyCard">
+        <div class="card-header"><span class="card-icon">🔮</span><h3>月 运</h3><span class="card-period">三十日运势</span></div>
+        <div class="card-sign" id="monthlySign"></div>
+        <div class="card-level" id="monthlyLevel"></div>
+        <div class="card-poem" id="monthlyPoem"></div>
+        <div class="card-reading">
+          <div class="reading-item career"><span class="reading-label">🏛 事业</span><p id="monthlyCareer"></p></div>
+          <div class="reading-item wealth"><span class="reading-label">💰 财运</span><p id="monthlyWealth"></p></div>
+        </div>
+      </div>
+    </div>
+    <button class="reshake-btn" onclick="resetFortune()"><span>🔄 再摇一次</span></button>
+  </section>
+
+  <section class="benming-area">
+    <div class="benming-card">
+      <h2 class="benming-title"><span class="bagua-icon">☯</span> 本命卦推算</h2>
+      <p class="benming-desc">知天命，明去路。输入生辰，得先天本命卦象。</p>
+      <div class="benming-form">
+        <div class="form-row">
+          <div class="form-group"><label>出生年份</label><input type="number" id="birthYear" placeholder="例：1990" min="1900" max="2100"></div>
+          <div class="form-group"><label>性别</label><select id="gender"><option value="male">男</option><option value="female">女</option></select></div>
+          <button class="calc-btn" onclick="calculateBenMing()">推算本命卦</button>
+        </div>
+      </div>
+      <div class="benming-result" id="benmingResult" style="display:none;">
+        <div class="benming-gua-display">
+          <div class="gua-symbol" id="guaSymbol"></div>
+          <div class="gua-info"><h3 id="guaName"></h3><p id="guaElement"></p><p id="guaDirection"></p><p id="guaGroup"></p></div>
+        </div>
+        <div class="gua-desc" id="guaDesc"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="temple-footer"><p>心诚则灵 · 仅供参考 · 积极面对每一天</p></footer>
+</div>
+
+<script>
+// ===== 观音灵签数据 =====
+var SIGNS = [
+  {number:1,name:"钟离成道",level:"上上签",poem:["开天辟地作良缘，","吉日良时万物全。","若得此签非小可，","人行忠正帝王宣。"],career:"事业大有可为，贵人相助，升迁有望。当前正是大展宏图之时，宜主动争取重要项目，必得上级赏识。",wealth:"财运亨通，正财偏财皆旺。投资理财有意外之喜，但宜稳健为主，不可贪心冒进。"},
+  {number:2,name:"苏秦不第",level:"下下签",poem:["鲸鱼未化守江河，","未许升腾离碧波。","异日峥嵘身变化，","许君一跃跳龙门。"],career:"时机未到，当前宜隐忍蓄力。方案可能被否、竞聘可能落选，但并非永久——潜心积累，三个月后方有转机。",wealth:"财运低迷，不宜投资扩产。守成为上，特别警惕他人借贷或合伙之邀，恐有损耗。"},
+  {number:3,name:"董永遇仙",level:"中签",poem:["临风冒雨去还乡，","正是其身似燕儿。","衔得坭来欲作垒，","到头垒坏复须坭。"],career:"辛苦耕耘，成效未显。当前项目推进艰难，好似白忙一场。但天道酬勤，虽慢必成，宜调整方法而非放弃。",wealth:"进少出多，需精打细算。偏财无望，正财稳定但增长缓慢。切忌因焦虑而投机取巧。"},
+  {number:4,name:"玉莲会十朋",level:"上签",poem:["千年古镜复重圆，","女可求夫男有缘。","婚姻大事皆前定，","月老红绳一线牵。"],career:"失而复得之象。若此前有错过之机遇、被拒之方案，近日可重新联络，有转圜余地。合作伙伴关系向好。",wealth:"旧账可收，旧投资有望回本。近期有意外之财来自过往积累，但数额不大，宜视为锦上添花。"},
+  {number:5,name:"刘晨遇仙",level:"中签",poem:["一锥草地要求泉，","努力求之得最难。","无意俄然遇知己，","相逢携手上青天。"],career:"无心插柳柳成荫。不必强求升职跳槽，做好本分反而有意外机会。贵人来自意想不到的方向。",wealth:"不宜主动出击。金钱之事随缘，强行求财反失。若有朋友引荐项目，可小试但勿重仓。"},
+  {number:6,name:"王允献貂蝉",level:"下下签",poem:["投身岩下饲於菟，","须是还他大丈夫。","舍己也应难再得，","犹如飘絮逐风无。"],career:"有人暗中不利，谨防职场小人。你之付出可能为他作嫁衣。近期待人接物多留三分心眼，重要决策勿轻信。",wealth:"有破财之象，切忌为人担保或借钱。消费需节制，看似捡便宜实则是陷阱。守财为上。"},
+  {number:7,name:"苏娘走难",level:"上上签",poem:["奔波阻隔重重险，","带水拖坭去度山。","更望他乡求用事，","千乡万里未回还。"],career:"虽有险阻终能化解。当前项目障碍多，凭毅力可一一克服。外地机会值得关注，出差或外派有意外收获。",wealth:"先难后易。初期投入较大、回报迟缓，但坚持下去回报可观。不宜频繁操作，选定方向后耐心持有。"},
+  {number:8,name:"斐度还带",level:"上签",poem:["茂林松柏正兴旺，","雨雪风霜总不伤。","异日忽然成大用，","功名成就栋梁材。"],career:"根基扎实，不惧风浪。你在职场的位置稳固，短期波动无损根本。宜放眼长远，培养核心竞争力。",wealth:"稳健增长型。适合定投、储蓄、长期理财。不可贪快钱，细水长流方得始终。房产相关投资有利。"},
+  {number:9,name:"孔明点将",level:"上上签",poem:["宛如仙鹤出樊笼，","脱得樊笼路路通。","南北东西无障碍，","任君直上九霄云。"],career:"冲破束缚、迎来自由。若之前困于某个岗位或环境，近日有突破之机。大胆展现才能，无人可挡。",wealth:"财运大开，多路进财。适合拓展副业或开辟新收入渠道。之前停滞的回款将陆续到账。"},
+  {number:10,name:"秦昭王连城",level:"中签",poem:["玉石犹终昧，","哪堪小悔多。","终无大咎罪，","不用苦奔波。"],career:"小有波折无大碍。近期工作中可能犯小错、遭小批评，但不会影响大局。放平心态，不必过度焦虑。",wealth:"小损无伤大体。可能有意外的零碎支出，但整体财务安全。不宜因小失大，斤斤计较反失人情。"},
+  {number:11,name:"刘备入吴",level:"中签",poem:["好将心地力耕耘，","彼此山头总是坟。","阴地不如心地好，","修为到底却输君。"],career:"积德行善、厚积薄发。与其争抢眼前利益，不如踏实积累口碑与人脉。善良终有回报，只是时间问题。",wealth:"不宜投机取巧。正财稳定，偏财不显。帮助他人反而能带来更长远的财富机缘。"},
+  {number:12,name:"包公暗访",level:"上签",poem:["时临否极泰当来，","抖擞从君出暗埃。","若遇卯寅佳信至，","管教立志事和谐。"],career:"否极泰来，曙光在前。若此前诸事不顺，近日将迎来转机。注意农历二月、三月之人事变动，于你有利。",wealth:"走出低谷期。之前的亏损或资金紧张将缓解。新旧项目交接之际，把握时机可获收益。"},
+  {number:13,name:"罗通拜帅",level:"上上签",poem:["自小生身富贵窝，","眼前万事总由他。","锦衣玉食天然福，","更有明珠掌上擎。"],career:"顺风顺水，得天独厚。当前阶段做什么都容易成功，宜大刀阔斧推进计划。上司赏识、同僚配合，万事俱备。",wealth:"财源广进，正偏皆宜。投资眼光独到，理财收益可观。但需注意不可得意忘形，稳中求进。"},
+  {number:14,name:"管鲍分金",level:"上签",poem:["弟兄一人是神仙，","说法无师自悟玄。","今日得仙传妙诀，","却将慧眼看青天。"],career:"得遇良师益友。近期有贵人指点，可能是领导也可能是同行。虚心求教，一点即通。合作优于单干。",wealth:"合伙生财。与人合作的项目收益可观，利益分配合理。朋友推荐的理财产品值得研究。"},
+  {number:15,name:"商君不听",level:"下签",poem:["家道丰腴自饱温，","不须跨凤与乘麟。","人逢好报难成就，","立待雍容谢世尘。"],career:"宜守不宜攻。跳槽、转行之念宜暂缓，当前环境虽不理想但出去未必更好。安分守己即是上策。",wealth:"维持现状即胜利。不要被高回报承诺诱惑，守住现有资产比冒险求增长更明智。"},
+  {number:16,name:"叶梦熊朝帝",level:"上签",poem:["愁眉思虑暂时开，","咫尺云开见日来。","宛如污泥中片玉，","良工一举出尘埃。"],career:"终于被看见。你的努力和才能此前被埋没，近日将得到认可。可能有表彰、提拔或关键任务委派。",wealth:"暗藏的价值被发掘。可能有遗忘的资产、未兑现的承诺突然变现。清点过往，或有惊喜。"},
+  {number:17,name:"李斯遗药",level:"中签",poem:["莫听闲言是与非，","晨昏只好念慈悲。","若将妄语为真实，","画饼充饥怎得饱。"],career:"莫被流言影响判断。办公室政治纷纷扰扰，你不参与便是赢家。专注本职，是非自然远去。",wealth:"警惕空头支票。有人许你高回报、快收益，但多半是画饼。钱要落袋为安，合同要看仔细。"},
+  {number:18,name:"嵇康养生",level:"中签",poem:["养性修真自有丹，","何须物外觅神仙。","丹田气足神光满，","便是长生不老仙。"],career:"内求而非外求。与其抱怨环境、追逐热点，不如提升自身能力。充电学习、考取证书的时机极佳。",wealth:"自身增值比理财更重要。花钱投资自己——学习、健康——长远回报远超金融产品。"},
+  {number:19,name:"杨雄醉酒",level:"下签",poem:["急水滩头放船归，","风波作浪欲何为。","若要安然求平稳，","等待明朝浪静时。"],career:"局势动荡，宜静不宜动。公司可能有变动、裁员风波，此时出头反易引火烧身。低调行事，观望为佳。",wealth:"市场波动大，不宜此时入市。现金为王，储备应急资金。大额消费暂缓，有备无患。"},
+  {number:20,name:"孙庞斗智",level:"下下签",poem:["言语虽多不可从，","风云静处未行龙。","暗中自可明消息，","等待春雷第一声。"],career:"小人作祟，口舌是非多。近来有人搬弄是非，但不必正面冲突。沉默是金，等风波自息再图进取。",wealth:"信息混乱，不宜决策。各种理财建议互相矛盾，与其轻举妄动不如按兵不动。等待明确的信号。"},
+  {number:21,name:"姜太公钓鱼",level:"上上签",poem:["阴阳道合总由天，","女嫁男婚喜偎然。","但见龙蛇相会合，","熊罴入梦喜团圆。"],career:"天时地利人和。当前正是最好的时机，做什么都容易成功。面试、谈判、提案皆宜，放开手脚干。",wealth:"难得一遇的财运高峰。可考虑之前不敢碰的投资方向，但要见好就收，不可贪得无厌。"},
+  {number:22,name:"六郎逢救",level:"上签",poem:["旱时田里皆枯槁，","谢天甘雨落淋淋。","花果草木皆润泽，","始知一雨值千金。"],career:"久旱逢甘霖。若之前项目停滞、工作沉闷，近日将迎来转机。资源到位、审批通过，万事俱备。",wealth:"解燃眉之急。可能有一笔及时的资金到位，解决眼前的困境。之前的投入开始见到回报。"},
+  {number:23,name:"孙策质玺",level:"中签",poem:["花开结子一半枯，","可惜今年汝命虚。","渐渐日落西山去，","劝君何必问前途。"],career:"收获不及预期。今年努力与回报不成正比，但不必灰心——这是周期性的低潮，调整期望、养精蓄锐即可。",wealth:"收益缩水，投资回报不如往年。此时不宜追加投入，暂保持现有配置，熬过低谷再做打算。"},
+  {number:24,name:"文君私奔",level:"中签",poem:["不成理论不成家，","水性痴人似落花。","若问君恩须得力，","到头方见事如麻。"],career:"思路混乱，方向不明。当前最需要的是静下来理清头绪，而不是盲目行动。宜与前辈深谈，理清职业规划。",wealth:"财务规划混乱。建议先记账一个月，弄清楚钱去哪里了，再做理财计划。此时不宜做大额决策。"},
+  {number:25,name:"唐明皇游月",level:"上签",poem:["寅午戌年多阻滞，","亥卯未岁保安康。","待到春风盈四海，","桃花浪里化龙翔。"],career:"季节性的低谷即将过去。若此前半年不顺，接下来的季度将明显好转。注意把握春天的人事变动窗口。",wealth:"周期性底部已过，反弹在即。若此前有浮亏，耐心持有可回本。新的投资周期即将开始。"},
+  {number:26,name:"邵康节定阴阳",level:"上上签",poem:["阴阳和合自安然，","不必求谋自得全。","若遇贵人提拔处，","此时进步上青天。"],career:"天时地利人和俱备。近期将遇到关键贵人，可能是高层领导或行业大佬。一旦抓住机会，跃升可期。",wealth:"被动收入增长。已有投资开始产生稳定回报，躺着也能赚钱。但主动操作仍以稳健为主。"},
+  {number:27,name:"吕后害韩信",level:"下下签",poem:["一谋一用一番机，","虑后防前不敢为。","时遇贵人相助力，","那时方敢决狐疑。"],career:"进退两难、左右掣肘。当前职场环境复杂，无论怎么做都有人不满。最好的策略是按兵不动，等局势明朗。",wealth:"风险大于收益。任何投资决策都建议暂缓一个月。特别当心血本无归的陷阱，宁错失不踩雷。"},
+  {number:28,name:"孟尝君鸡鸣",level:"中签",poem:["平生自有吉星照，","纵遇凶人也化尘。","不用劳心费计较，","眼前事业自然新。"],career:"遇难成祥。困难看着大，实际解决起来比预期顺利。不必过度焦虑，按部就班推进即可。",wealth:"有惊无险。可能经历账面浮亏或临时支出，但最终不会形成实质损失。淡定对待短期波动。"},
+  {number:29,name:"观音灵签",level:"上签",poem:["东西南北不堪行，","前途茫茫待月明。","何须苦苦探前路，","守得云开见日升。"],career:"迷茫期将尽。若当前感到无所适从，不必强迫自己做出选择。再等一等，方向自然会清晰。",wealth:"守成为上。此时不宜开拓新的投资领域，把现有的打理好即可。耐心是当下最好的策略。"},
+  {number:30,name:"苏武牧羊",level:"中签",poem:["秋霜肃杀草离离，","赖有根荄得自持。","等待东风回大地，","依然青翠发华滋。"],career:"暂时的萧条不足惧。你可能正处于职业的冬季，但根基仍在。熬过这个阶段，春天必来。",wealth:"守住根本。核心资产勿动，可有可无的消费全部砍掉。度过紧缩期，回暖时你仍有东山再起的资本。"},
+  {number:31,name:"佛祖收大鹏",level:"上上签",poem:["佛前古镜照乾坤，","万里无云万里天。","若人识得心中宝，","不必登山礼圣贤。"],career:"大彻大悟，豁然开朗。某个困惑你许久的问题将突然想通。这是开创新局面的最佳时机，灵感充沛。",wealth:"智慧生财。你的知识、技能、人脉将转化为直接收益。之前学的某项技能可能带来意外收入。"},
+  {number:32,name:"唐三藏取经",level:"上签",poem:["前路悠悠未可期，","一心一意向前时。","千山万水都经过，","自有成功出头期。"],career:"漫漫长路，终达彼岸。这是马拉松而非短跑——保持节奏，坚持到底。你的坚持终将获得丰厚回报。",wealth:"长期投资即将进入收获期。如果持有了某项资产较长时间，近期可能迎来兑现的时机。"},
+  {number:33,name:"尧帝访舜",level:"上签",poem:["蛟龙得云雨，","终非池中物。","时来风送滕王阁，","运去雷轰荐福碑。"],career:"终非池中之物。你的才华注定不会被埋没太久，近期有重要人物注意到你的能力。准备好抓住机会。",wealth:"时运加持，事半功倍。近期财运来自上层资源或高阶人脉的分享，注意维护重要关系。"},
+  {number:34,name:"庄子说剑",level:"中签",poem:["行藏出入礼义中，","言必忠信似雷风。","至今在世心无累，","何须终日苦匆匆。"],career:"回归根本。近期不宜追求新奇，把手上工作做精做透反而是最好的策略。口碑来自靠谱，而非惊艳。",wealth:"平淡是真。收入稳定但无惊喜，这反而是好事。不被暴利诱惑的人，最终守住了最多的财富。"},
+  {number:35,name:"吴王投越",level:"下签",poem:["衣冠重整就新机，","旧日情怀事已非。","欲把衷肠凭尽诉，","那知对面是和非。"],career:"旧环境已不适合你。当前工作可能让你身心俱疲，犹豫是否离开——签文显示是该重新规划了。",wealth:"需要财务结构重整。可能有些资产配置已不适应当前阶段，建议做一次全面的财务梳理。"},
+  {number:36,name:"湘子遇仙",level:"上签",poem:["求名求利意如何，","顺水行船不用篙。","正好当风凭借力，","一时平地起波涛。"],career:"顺势而为。不需要太费力，事情自然向好的方向发展。近期有借力打力的机会，善用外部资源。",wealth:"乘风破浪。顺应市场趋势操作就能获利，不需要太复杂的策略。但记住风向会变，见好就收。"}
+];
+
+var isShaking = false;
+var drawnSigns = [];
+
+document.addEventListener('DOMContentLoaded',function(){initSticks();startIncense();});
+
+function initSticks(){
+  var c=document.getElementById('sticksContainer');c.innerHTML='';
+  for(var i=0;i<36;i++){var s=document.createElement('div');s.className='stick';s.dataset.index=i;c.appendChild(s);}
+}
+
+function startShake(){
+  if(isShaking)return;isShaking=true;
+  var btn=document.getElementById('shakeBtn'),cyl=document.getElementById('cylinder'),
+      fa=document.getElementById('fallenSticks'),ra=document.getElementById('resultsArea');
+  btn.disabled=true;btn.querySelector('.btn-text').textContent='摇签中...';
+  fa.innerHTML='';ra.style.display='none';drawnSigns=[];
+  var pool=SIGNS.slice();shuffle(pool);drawnSigns=pool.slice(0,3);
+  cyl.classList.add('shaking');
+  ['daily','weekly','monthly'].forEach(function(p,i){
+    setTimeout(function(){
+      var sticks=document.querySelectorAll('.sticks-container .stick:not(.fallen)');
+      if(sticks.length>0){var rs=sticks[Math.floor(Math.random()*sticks.length)];rs.classList.add('falling');rs.classList.add('fallen');}
+      var fs=document.createElement('div');fs.className='fallen-stick-item '+p;
+      fs.title=(p==='daily'?'日运':p==='weekly'?'周运':'月运')+' - 第'+drawnSigns[i].number+'签';
+      fa.appendChild(fs);
+    },500+i*800);
+  });
+  setTimeout(function(){
+    cyl.classList.remove('shaking');btn.disabled=false;
+    btn.querySelector('.btn-text').textContent='摇 签';displayResults();
+    ra.scrollIntoView({behavior:'smooth',block:'start'});
+  },3000);
+}
+
+function displayResults(){
+  document.getElementById('resultsArea').style.display='block';
+  var periods=[
+    {id:['dailySign','dailyLevel','dailyPoem','dailyCareer','dailyWealth']},
+    {id:['weeklySign','weeklyLevel','weeklyPoem','weeklyCareer','weeklyWealth']},
+    {id:['monthlySign','monthlyLevel','monthlyPoem','monthlyCareer','monthlyWealth']}
+  ];
+  periods.forEach(function(p,i){
+    var s=drawnSigns[i],ids=p.id;
+    document.getElementById(ids[0]).innerHTML='<span class="sign-number">第 '+s.number+' 签</span><span class="sign-name">'+s.name+'</span>';
+    document.getElementById(ids[1]).innerHTML='<span class="level-badge '+s.level+'">'+s.level+'</span>';
+    document.getElementById(ids[2]).innerHTML=s.poem.map(function(l){return '<span class="poem-line">'+l+'</span>';}).join('');
+    document.getElementById(ids[3]).textContent=s.career;
+    document.getElementById(ids[4]).textContent=s.wealth;
+  });
+  document.querySelectorAll('.result-card').forEach(function(c,i){
+    c.style.animation='none';c.offsetHeight;
+    c.style.animation='cardReveal 0.6s ease-out '+(i*0.4)+'s forwards';
+  });
+}
+
+function resetFortune(){
+  var ra=document.getElementById('resultsArea'),cyl=document.getElementById('cylinder'),
+      fa=document.getElementById('fallenSticks');
+  ra.style.display='none';cyl.classList.remove('shaking');fa.innerHTML='';drawnSigns=[];
+  var c=document.getElementById('sticksContainer');c.querySelectorAll('.stick.fallen').forEach(function(s){s.remove();});
+  var r=c.querySelectorAll('.stick').length;
+  for(var i=r;i<36;i++){var s=document.createElement('div');s.className='stick';s.dataset.index=i;c.appendChild(s);}
+  document.getElementById('fortuneArea').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function calculateBenMing(){
+  var y=parseInt(document.getElementById('birthYear').value);
+  var g=document.getElementById('gender').value;
+  if(!y||y<1900||y>2100){alert('请输入有效的出生年份（1900-2100）');return;}
+  var lt=y%100,gn;
+  if(g==='male'){gn=(100-lt)%9;}else{gn=(lt-4)%9;}
+  if(gn===0)gn=9;
+  if(gn===5){gn=g==='male'?2:8;}
+  var gm={
+    1:{name:'坎卦',symbol:'☵',element:'水',direction:'北',group:'东四命',trigram:'坎为水',desc:'坎卦为水，象征险陷与智慧。坎卦之人外柔内刚，善谋略，遇事沉着冷静。事业上宜从事水利、物流、贸易等流动性行业。财运如流水，有聚有散，理财宜灵活机动。一生需过险关，过则大成。'},
+    2:{name:'坤卦',symbol:'☷',element:'土',direction:'西南',group:'西四命',trigram:'坤为地',desc:'坤卦为地，象征柔顺与包容。坤卦之人厚德载物，为人稳重可靠，是团队中的定海神针。事业上宜从事地产、农业、教育、服务等需要耐心的行业。财运稳中有升，不宜投机，厚积薄发。'},
+    3:{name:'震卦',symbol:'☳',element:'木',direction:'东',group:'东四命',trigram:'震为雷',desc:'震卦为雷，象征行动与变革。震卦之人活力充沛，敢作敢当，是天生的开拓者。事业上宜从事创业、管理、军警等需要魄力的行业。财运大起大落，需学会在高峰时储备、低谷时忍耐。'},
+    4:{name:'巽卦',symbol:'☴',element:'木',direction:'东南',group:'东四命',trigram:'巽为风',desc:'巽卦为风，象征渗透与传播。巽卦之人善于沟通，人际关系通达，信息灵通。事业上宜从事传媒、营销、咨询、外交等行业。财运来自信息差和人际网络，广结善缘即广开财路。'},
+    6:{name:'乾卦',symbol:'☰',element:'金',direction:'西北',group:'西四命',trigram:'乾为天',desc:'乾卦为天，象征刚健与领导。乾卦之人天生具有领袖气质，格局宏大，志存高远。事业上宜担任管理岗或自主创业，不宜久居人下。财运属大进大出型，有大格局方能驾驭大财富。'},
+    7:{name:'兑卦',symbol:'☱',element:'金',direction:'西',group:'西四命',trigram:'兑为泽',desc:'兑卦为泽，象征喜悦与口才。兑卦之人口才好、善交际，天生是人群中的焦点。事业上宜从事演艺、销售、律师、讲师等行业。财运来自人际交往，社交即是财富积累的过程。'},
+    8:{name:'艮卦',symbol:'☶',element:'土',direction:'东北',group:'西四命',trigram:'艮为山',desc:'艮卦为山，象征静止与坚守。艮卦之人稳重踏实，言行一致，是做实事的人。事业上宜从事技术、科研、会计等需要专注的行业。财运稳扎稳打，不慕浮华，终成富足。'},
+    9:{name:'离卦',symbol:'☲',element:'火',direction:'南',group:'东四命',trigram:'离为火',desc:'离卦为火，象征光明与热情。离卦之人热情洋溢，富有感染力，是天生的艺术家或领导者。事业上宜从事创意、设计、互联网、能源等行业。财运忽明忽暗，需注意节制消费冲动。'}
+  };
+  var gua=gm[gn],rd=document.getElementById('benmingResult');
+  document.getElementById('guaSymbol').textContent=gua.symbol;
+  document.getElementById('guaName').textContent=gua.name+'（'+gua.trigram+'）';
+  document.getElementById('guaElement').textContent='五行：'+gua.element;
+  document.getElementById('guaDirection').textContent='方位：'+gua.direction;
+  document.getElementById('guaGroup').textContent='命卦分组：'+gua.group;
+  document.getElementById('guaDesc').textContent=gua.desc;
+  rd.style.display='block';
+  rd.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function startIncense(){
+  var ct=document.getElementById('incenseContainer');
+  function sp(){
+    var p=document.createElement('div');p.className='incense-particle';
+    p.style.left=(44+Math.random()*12)+'%';p.style.bottom='8%';
+    p.style.animationDuration=(3+Math.random()*4)+'s';
+    p.style.width=(2+Math.random()*6)+'px';
+    ct.appendChild(p);
+    p.addEventListener('animationend',function(){p.remove();});
+  }
+  setInterval(function(){if(document.querySelectorAll('.incense-particle').length<15)sp();},600);
+  for(var i=0;i<5;i++){setTimeout(sp,i*400);}
+}
+
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}}
+</script>
+</body>
+</html>
